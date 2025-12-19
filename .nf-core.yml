@@ -1,0 +1,63 @@
+repository_type: pipeline
+
+nf_core_version: 3.5.1
+
+lint:
+  files_unchanged:
+    - .prettierignore
+    - CODE_OF_CONDUCT.md
+    - assets/nf-core-mtb-analyzer_logo_light.png
+    - docs/images/nf-core-mtb-analyzer_logo_light.png
+    - docs/images/nf-core-mtb-analyzer_logo_dark.png
+    - .github/ISSUE_TEMPLATE/bug_report.yml
+    - .github/CONTRIBUTING.md
+    - .github/PULL_REQUEST_TEMPLATE.md
+    - assets/email_template.txt
+    - docs/README.md
+    - .prettierignore
+    - .prettierignore
+  nextflow_config:
+    - process.cpus
+    - process.memory
+    - process.time
+    - custom_config
+    - params.custom_config_version
+    - params.custom_config_base
+    - manifest.name
+    - manifest.homePage
+  multiqc_config:
+    - report_comment
+  files_exist:
+    - conf/igenomes.config
+    - assets/email_template.html
+    - assets/sendmail_template.txt
+    - assets/email_template.txt
+    - CODE_OF_CONDUCT.md
+    - assets/nf-core-mtb-analyzer_logo_light.png
+    - docs/images/nf-core-mtb-analyzer_logo_light.png
+    - docs/images/nf-core-mtb-analyzer_logo_dark.png
+    - .github/ISSUE_TEMPLATE/config.yml
+    - .github/workflows/awstest.yml
+    - .github/workflows/awsfulltest.yml
+    - conf/igenomes.config
+    - conf/igenomes_ignored.config
+  included_configs: false
+
+template:
+  org: nxf-fpi
+  name: mtb-analyzer
+  description: Nextflow pipeline for end-to-end analysis of Mycobacterium tuberculosis
+  author: Kirill Baybekov
+  version: 1.0.0
+  force: true
+  outdir: /raid/kbajbekov/common_share/github/nxf-fpi/
+  skip_features:
+    - igenomes
+    - fastqc
+    - nf_core_configs
+    - seqera_platform
+    - gpu
+    - email
+    - adaptivecard
+    - slackreport
+  is_nfcore: false
